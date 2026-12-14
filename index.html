@@ -1,0 +1,1087 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katarina Pešić — Personal Digital Workspace</title>
+  <meta name="description" content="Personal developer portfolio of Katarina Pešić, Informatics and Computing student at the University of Primorska (UP FAMNIT), Koper, Slovenia.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#09090D',
+        'on-background': '#F4F2F8',
+        'surface': '#111118',
+        'on-surface': '#F4F2F8',
+        'surface-container': '#171720',
+        'on-surface-container': '#F4F2F8',
+        'surface-container-high': '#1E1E2A',
+        'on-surface-variant': '#A5A2B0',
+        'outline': '#292936',
+        'outline-variant': '#302F39',
+        'primary': '#9B7AFF',
+        'on-primary': '#20005E',
+        'primary-container': '#2A1F4D',
+        'on-primary-container': '#E8DDFF',
+        'secondary': '#69B8FF',
+        'on-secondary': '#001D33',
+        'secondary-container': '#0F2942',
+        'on-secondary-container': '#CFE5FF',
+        'success': '#85D6A0',
+        'on-success': '#00210F',
+        'success-container': '#122E1E',
+        'on-success-container': '#A2F4BC',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-code': ['13px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '400ms',
+        'cursor-blink': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'cursor-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'cursor-blink': 'steps(2, start)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle workspace grid pattern using surface token */
+    .workspace-grid {
+      background-image:
+        linear-gradient(to right, rgba(41, 41, 54, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 41, 54, 0.28) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Restrained purple-to-blue accent for key focal border/line */
+    .accent-gradient-bar {
+      background: linear-gradient(90deg, #9B7AFF 0%, #69B8FF 100%);
+    }
+
+    .timeline-glow-line {
+      background: linear-gradient(180deg, #9B7AFF 0%, rgba(155, 122, 255, 0.35) 70%, rgba(41, 41, 54, 0.4) 100%);
+      box-shadow: 0 0 12px rgba(155, 122, 255, 0.35);
+    }
+
+    .soft-violet-glow {
+      box-shadow: 0 0 28px rgba(155, 122, 255, 0.12);
+    }
+
+    /* Animated navigation underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background-color: #9B7AFF;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 150ms ease-out;
+    }
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Blinking terminal cursor */
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: #9B7AFF;
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: cursor-blink 1000ms steps(2, start) infinite;
+    }
+
+    /* Subtle section reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 400ms cubic-bezier(0.2, 0, 0, 1), transform 400ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .terminal-cursor { animation: none; opacity: 1; }
+      .reveal-section,
+      .reveal-section.is-pending {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .nav-link::after { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 2. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-outline">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Logo KP. + purple dot -->
+        <a href="#home" class="inline-flex items-center gap-1 font-display text-headline-md text-on-background tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span data-design-text-token="headline-md">KP</span><span class="inline-block w-2 h-2 rounded-full bg-primary mt-2" aria-hidden="true"></span>
+        </a>
+
+        <!-- Center/Right: Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#home" data-nav-link="home" class="nav-link is-active font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Home</a>
+          <a href="#about" data-nav-link="about" class="nav-link font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">About</a>
+          <a href="#skills" data-nav-link="skills" class="nav-link font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Skills</a>
+          <a href="#projects" data-nav-link="projects" class="nav-link font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Projects</a>
+          <a href="#education" data-nav-link="education" class="nav-link font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Education</a>
+          <a href="#contact" data-nav-link="contact" class="nav-link font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Contact</a>
+        </nav>
+
+        <!-- Right: Availability indicator + Contact button + Mobile menu toggle -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden lg:inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface border border-outline">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Open to learning</span>
+          </div>
+
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Contact</span>
+          </a>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface border border-outline transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="hidden md:hidden bg-surface border-b border-outline px-page-margin py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+          <a href="#home" class="mobile-nav-item font-label text-label-lg text-on-surface hover:text-primary py-1" data-design-text-token="label-lg">Home</a>
+          <a href="#about" class="mobile-nav-item font-label text-label-lg text-on-surface-variant hover:text-primary py-1" data-design-text-token="label-lg">About</a>
+          <a href="#skills" class="mobile-nav-item font-label text-label-lg text-on-surface-variant hover:text-primary py-1" data-design-text-token="label-lg">Skills</a>
+          <a href="#projects" class="mobile-nav-item font-label text-label-lg text-on-surface-variant hover:text-primary py-1" data-design-text-token="label-lg">Projects</a>
+          <a href="#education" class="mobile-nav-item font-label text-label-lg text-on-surface-variant hover:text-primary py-1" data-design-text-token="label-lg">Education</a>
+          <a href="#contact" class="mobile-nav-item font-label text-label-lg text-on-surface-variant hover:text-primary py-1" data-design-text-token="label-lg">Contact</a>
+          <div class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              Open to learning
+            </span>
+            <a href="#contact" class="mobile-nav-item inline-flex items-center px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 3. HERO SECTION -->
+      <section id="home" class="workspace-grid border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-surface-container border border-outline">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-primary tracking-wider" data-design-text-token="label-md">HELLO, WORLD! I&#39;M</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">
+                  Katarina Pešić.
+                </h1>
+                <p class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">
+                  Aspiring Frontend Developer
+                </p>
+              </div>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                I&#39;m a Computer Science student passionate about web development, creative problem-solving, and exploring the endless possibilities of technology.
+              </p>
+
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface bg-surface-container border border-outline px-3 py-1.5 rounded" data-design-text-token="label-sm">HTML5</span>
+                <span class="font-label text-label-sm text-on-surface-variant" aria-hidden="true">/</span>
+                <span class="font-label text-label-sm text-on-surface bg-surface-container border border-outline px-3 py-1.5 rounded" data-design-text-token="label-sm">CSS3</span>
+                <span class="font-label text-label-sm text-on-surface-variant" aria-hidden="true">/</span>
+                <span class="font-label text-label-sm text-on-surface bg-surface-container border border-outline px-3 py-1.5 rounded" data-design-text-token="label-sm">JAVASCRIPT</span>
+              </div>
+
+              <!-- CTAs -->
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">EXPLORE MY WORK</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span>
+                </a>
+
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">GET IN TOUCH</span>
+                </a>
+              </div>
+
+              <!-- Location label -->
+              <div class="inline-flex items-center gap-gutter-xs pt-gutter-xs text-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+                <span class="font-label text-label-sm tracking-wider" data-design-text-token="label-sm">KOPER, SLOVENIA</span>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Code Editor + Terminal -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <!-- Code Editor Mockup -->
+              <div class="bg-surface border border-outline rounded-lg overflow-hidden soft-violet-glow">
+                <!-- Editor Window Bar -->
+                <div class="bg-surface-container border-b border-outline px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2" aria-hidden="true">
+                    <span class="w-3 h-3 rounded-full bg-error"></span>
+                    <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                    <span class="w-3 h-3 rounded-full bg-success"></span>
+                  </div>
+
+                  <!-- Interactive File Tabs -->
+                  <div class="flex items-center gap-1" role="tablist" aria-label="Workspace code files">
+                    <button type="button" role="tab" aria-selected="true" data-editor-tab="profile" class="editor-tab px-3 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                      developer.js
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-editor-tab="workspace" class="editor-tab px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                      workspace.json
+                    </button>
+                  </div>
+
+                  <span class="hidden sm:inline font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">UTF-8</span>
+                </div>
+
+                <!-- Code Panel 1: developer.js -->
+                <div id="editor-panel-profile" role="tabpanel" class="p-gutter-md sm:p-gutter-lg overflow-x-auto">
+                  <pre class="font-mono text-mono-code text-on-surface leading-relaxed"><code><span class="text-on-surface-variant select-none mr-4">01</span><span class="text-primary">const</span> <span class="text-secondary">developer</span> <span class="text-on-surface-variant">=</span> <span class="text-on-surface">{</span>
+<span class="text-on-surface-variant select-none mr-4">02</span>  <span class="text-secondary">name</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Katarina Pešić&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">03</span>  <span class="text-secondary">role</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Frontend Developer&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">04</span>  <span class="text-secondary">location</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Koper, Slovenia&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">05</span>  <span class="text-secondary">interests</span><span class="text-on-surface-variant">:</span> <span class="text-on-surface">[</span>
+<span class="text-on-surface-variant select-none mr-4">06</span>    <span class="text-success">&#34;Web Development&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">07</span>    <span class="text-success">&#34;Creative Coding&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">08</span>    <span class="text-success">&#34;Technology&#34;</span>
+<span class="text-on-surface-variant select-none mr-4">09</span>  <span class="text-on-surface">]</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">10</span>  <span class="text-secondary">mindset</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Always Learning&#34;</span>
+<span class="text-on-surface-variant select-none mr-4">11</span><span class="text-on-surface">}</span><span class="text-on-surface-variant">;</span></code></pre>
+                </div>
+
+                <!-- Code Panel 2: workspace.json -->
+                <div id="editor-panel-workspace" role="tabpanel" class="p-gutter-md sm:p-gutter-lg overflow-x-auto hidden">
+                  <pre class="font-mono text-mono-code text-on-surface leading-relaxed"><code><span class="text-on-surface-variant select-none mr-4">01</span><span class="text-on-surface">{</span>
+<span class="text-on-surface-variant select-none mr-4">02</span>  <span class="text-secondary">&#34;concept&#34;</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Personal Digital Workspace&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">03</span>  <span class="text-secondary">&#34;university&#34;</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;UP FAMNIT&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">04</span>  <span class="text-secondary">&#34;program&#34;</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Informatics and Computing&#34;</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">05</span>  <span class="text-secondary">&#34;year&#34;</span><span class="text-on-surface-variant">:</span> <span class="text-primary">1</span><span class="text-on-surface-variant">,</span>
+<span class="text-on-surface-variant select-none mr-4">06</span>  <span class="text-secondary">&#34;focus&#34;</span><span class="text-on-surface-variant">:</span> <span class="text-success">&#34;Curiosity meets code.&#34;</span>
+<span class="text-on-surface-variant select-none mr-4">07</span><span class="text-on-surface">}</span></code></pre>
+                </div>
+              </div>
+
+              <!-- Hero Mini Terminal Window -->
+              <div class="bg-surface-container border border-outline rounded-lg px-gutter-md py-3.5 font-mono text-mono-code">
+                <div class="flex items-center justify-between mb-1.5 border-b border-outline pb-1.5">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TERMINAL — zsh</span>
+                  <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">ONLINE</span>
+                </div>
+                <div class="flex flex-col gap-0.5 text-on-surface-variant">
+                  <p><span class="text-primary">&gt;</span> Initializing portfolio...</p>
+                  <p><span class="text-secondary">&gt;</span> Loading creativity...</p>
+                  <p class="text-on-surface"><span class="text-success">&gt;</span> Ready to build.<span class="terminal-cursor" aria-hidden="true"></span></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ABOUT SECTION -->
+      <section id="about" class="reveal-section border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">01 / ABOUT ME</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+              More than just code.
+            </h2>
+          </div>
+
+          <!-- Asymmetric 12-col layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Story + 3 Feature Cards -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                <p data-design-text-token="body-lg">
+                  Technology has been part of my interests since high school, when I first started exploring programming and working on different school projects.
+                </p>
+                <p data-design-text-token="body-lg">
+                  Today, I&#39;m a first-year Informatics and Computing student at the University of Primorska, FAMNIT, in Koper.
+                </p>
+                <p data-design-text-token="body-lg">
+                  I&#39;m still discovering which areas of IT inspire me the most, but web development has definitely caught my attention. I particularly enjoy HTML, CSS, and JavaScript, and I love experimenting with new ideas and learning how things work.
+                </p>
+                <p class="text-on-surface" data-design-text-token="body-lg">
+                  I&#39;m curious, motivated, and excited to continue developing my skills and discovering my place in the world of technology.
+                </p>
+              </div>
+
+              <!-- Three small feature cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full transition-colors duration-state-change hover:border-primary">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">explore</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Curious by Nature</h3>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full transition-colors duration-state-change hover:border-secondary">
+                  <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">psychology</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Creative Problem Solver</h3>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm h-full transition-colors duration-state-change hover:border-success">
+                  <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">rocket_launch</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Always Exploring</h3>
+                </article>
+              </div>
+            </div>
+
+            <!-- Right: Profile Information Card -->
+            <aside class="lg:col-span-5">
+              <div class="bg-surface border border-outline rounded-lg overflow-hidden">
+                <div class="bg-surface-container border-b border-outline px-gutter-lg py-3 flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">profile.config</span>
+                  <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">UP FAMNIT</span>
+                </div>
+                <dl class="divide-y divide-outline px-gutter-lg py-gutter-sm font-mono text-mono-code">
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">name:</dt>
+                    <dd class="text-on-surface text-right">Katarina Pešić</dd>
+                  </div>
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">education:</dt>
+                    <dd class="text-secondary text-right">UP FAMNIT</dd>
+                  </div>
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">study:</dt>
+                    <dd class="text-on-surface text-right">Informatics and Computing</dd>
+                  </div>
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">year:</dt>
+                    <dd class="text-on-surface text-right">First Year</dd>
+                  </div>
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">location:</dt>
+                    <dd class="text-on-surface text-right">Koper, Slovenia</dd>
+                  </div>
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">focus:</dt>
+                    <dd class="text-primary text-right">Frontend Development</dd>
+                  </div>
+                  <div class="py-3 flex items-baseline justify-between gap-gutter-md">
+                    <dt class="text-on-surface-variant">mindset:</dt>
+                    <dd class="text-success text-right">Continuous Learning</dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SKILLS SECTION -->
+      <section id="skills" class="reveal-section bg-surface border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">02 / MY TOOLBOX</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+              Tools of my trade.
+            </h2>
+          </div>
+
+          <!-- 4 Visually Distinct Technology Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch mb-gutter-xl">
+            <!-- Card 1: Frontend Development -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full transition-all duration-state-change hover:border-primary hover:-translate-y-0.5">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">code</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Frontend Development</h3>
+                </div>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">01</span>
+              </header>
+              <ul class="flex flex-wrap gap-gutter-sm">
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">HTML5</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">CSS3</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">JavaScript</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Semantic HTML</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Responsive Web Design</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">CSS Flexbox</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">CSS Grid</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">DOM Manipulation</li>
+              </ul>
+            </article>
+
+            <!-- Card 2: Database Fundamentals -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full transition-all duration-state-change hover:border-primary hover:-translate-y-0.5">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">database</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Database Fundamentals</h3>
+                </div>
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">02</span>
+              </header>
+              <ul class="flex flex-wrap gap-gutter-sm">
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">SQL</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Basic Database Concepts</li>
+              </ul>
+              <p class="font-body text-body-sm text-on-surface-variant mt-auto" data-design-text-token="body-sm">
+                Understanding relational schemas, structured queries, and how data underpins modern applications.
+              </p>
+            </article>
+
+            <!-- Card 3: Tools & Workflow -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full transition-all duration-state-change hover:border-primary hover:-translate-y-0.5">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">terminal</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tools &amp; Workflow</h3>
+                </div>
+                <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">03</span>
+              </header>
+              <ul class="flex flex-wrap gap-gutter-sm">
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">Git</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">GitHub</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">Visual Studio Code</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">Figma</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Chrome DevTools</li>
+              </ul>
+            </article>
+
+            <!-- Card 4: Design & Development -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full transition-all duration-state-change hover:border-primary hover:-translate-y-0.5">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">design_services</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Design &amp; Development</h3>
+                </div>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">04</span>
+              </header>
+              <ul class="flex flex-wrap gap-gutter-sm">
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">UI Fundamentals</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface">Web Accessibility</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Debugging</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Problem Solving</li>
+                <li class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface-variant">Cross-browser Compatibility</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Currently Exploring -->
+          <div class="bg-background border border-outline rounded-lg p-gutter-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">CURRENTLY EXPLORING</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Technologies on my active learning radar — experimenting and building curiosity step by step.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-surface-container border border-outline hover:border-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-secondary text-body-lg" aria-hidden="true">deployed_code</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">React</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-surface-container border border-outline hover:border-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">data_object</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">TypeScript</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-surface-container border border-outline hover:border-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-success text-body-lg" aria-hidden="true">neurology</span>
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Python</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PROJECTS SECTION -->
+      <section id="projects" class="reveal-section border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col gap-gutter-sm mb-gutter-xl max-w-2xl">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">03 / SELECTED WORK</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+              Experiments, ideas &amp; future builds.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              I&#39;m currently building my portfolio of projects and exploring new ways to turn ideas into digital experiences. Every experiment is another step in my learning journey.
+            </p>
+          </div>
+
+          <!-- 3 Large Project Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- PROJECT 01 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between h-full transition-all duration-state-change hover:border-primary hover:-translate-y-0.5">
+              <div>
+                <!-- Dark Mockup Preview Frame (Replace with <img> screenshot when ready) -->
+                <div class="bg-surface border-b border-outline p-gutter-md">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Coming Soon</span>
+                  </div>
+                  <div class="h-36 rounded bg-background border border-outline p-gutter-md flex flex-col justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PROJECT 01 // PREVIEW</span>
+                    <div class="space-y-2">
+                      <div class="h-2.5 w-3/4 rounded bg-surface-container-high"></div>
+                      <div class="h-2.5 w-1/2 rounded bg-surface-container"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-label text-label-sm text-primary">&lt;html&gt;</span>
+                      <span class="font-label text-label-sm text-secondary">.css</span>
+                      <span class="font-label text-label-sm text-success">.js</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PROJECT 01</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Web Development Fundamentals</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    Exploring the foundations of web development through HTML, CSS, and JavaScript.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Future Repository & Live Demo Slot -->
+              <footer class="px-gutter-lg py-gutter-md border-t border-outline flex items-center justify-between text-on-surface-variant">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">GitHub &amp; Demo Slot</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+              </footer>
+            </article>
+
+            <!-- PROJECT 02 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between h-full transition-all duration-state-change hover:border-secondary hover:-translate-y-0.5">
+              <div>
+                <div class="bg-surface border-b border-outline p-gutter-md">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
+                  </div>
+                  <div class="h-36 rounded bg-background border border-outline p-gutter-md flex flex-col justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PROJECT 02 // SANDBOX</span>
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="h-12 rounded bg-surface-container border border-outline"></div>
+                      <div class="h-12 rounded bg-primary-container border border-primary"></div>
+                      <div class="h-12 rounded bg-surface-container border border-outline"></div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-secondary">interactive.ui</span>
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PROJECT 02</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Creative Frontend Experiments</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    A space for experimenting with layouts, interactions, animations, and creative frontend ideas.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="px-gutter-lg py-gutter-md border-t border-outline flex items-center justify-between text-secondary">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Active Workspace</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">build</span>
+              </footer>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-lg overflow-hidden flex flex-col justify-between h-full transition-all duration-state-change hover:border-primary hover:-translate-y-0.5">
+              <div>
+                <div class="bg-surface border-b border-outline p-gutter-md">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Coming Soon</span>
+                  </div>
+                  <div class="h-36 rounded bg-background border border-outline p-gutter-md flex flex-col justify-between">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PROJECT 03 // UPCOMING</span>
+                    <div class="flex items-center justify-center py-2">
+                      <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">add_circle</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-on-surface-variant">next_idea.init()</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PROJECT 03</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Future Builds</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                    New personal projects inspired by everything I&#39;m learning throughout my studies.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="px-gutter-lg py-gutter-md border-t border-outline flex items-center justify-between text-on-surface-variant">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">GitHub &amp; Demo Slot</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. EDUCATION & JOURNEY -->
+      <section id="education" class="reveal-section bg-surface border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">04 / MY JOURNEY</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+              The journey is just beginning.
+            </h2>
+          </div>
+
+          <!-- Vertical Timeline -->
+          <div class="relative pl-8 md:pl-12 max-w-3xl">
+            <!-- Glowing Purple Timeline Line -->
+            <div class="absolute left-3 md:left-4 top-2 bottom-2 w-0.5 timeline-glow-line" aria-hidden="true"></div>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <!-- STAGE 01 -->
+              <article class="relative bg-surface-container border border-outline rounded-lg p-gutter-lg transition-colors duration-state-change hover:border-primary">
+                <span class="absolute -left-[29px] md:-left-[41px] top-7 w-4 h-4 rounded-full bg-background border-2 border-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-primary block mb-1" data-design-text-token="label-md">STAGE 01 — HIGH SCHOOL</span>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  My programming journey started in high school, where I discovered the basics of programming and participated in different school projects.
+                </p>
+              </article>
+
+              <!-- STAGE 02 -->
+              <article class="relative bg-surface-container border border-outline rounded-lg p-gutter-lg transition-colors duration-state-change hover:border-primary">
+                <span class="absolute -left-[29px] md:-left-[41px] top-7 w-4 h-4 rounded-full bg-background border-2 border-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-secondary block mb-1" data-design-text-token="label-md">STAGE 02 — UNIVERSITY</span>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Currently studying Informatics and Computing at the University of Primorska, FAMNIT, in Koper, Slovenia.
+                </p>
+              </article>
+
+              <!-- STAGE 03 -->
+              <article class="relative bg-surface-container border border-outline rounded-lg p-gutter-lg transition-colors duration-state-change hover:border-primary">
+                <span class="absolute -left-[29px] md:-left-[41px] top-7 w-4 h-4 rounded-full bg-primary" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-success block mb-1" data-design-text-token="label-md">STAGE 03 — TODAY</span>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  Exploring frontend development, strengthening my HTML, CSS, and JavaScript skills, and discovering new technologies.
+                </p>
+              </article>
+
+              <!-- STAGE 04 -->
+              <article class="relative bg-surface-container border border-outline rounded-lg p-gutter-lg transition-colors duration-state-change hover:border-primary">
+                <span class="absolute -left-[29px] md:-left-[41px] top-7 w-4 h-4 rounded-full bg-background border-2 border-outline-variant" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-primary block mb-1" data-design-text-token="label-md">STAGE 04 — WHAT&#39;S NEXT?</span>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Continuing to learn, experiment, build projects, and grow within the IT world.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. INTERACTIVE TERMINAL SECTION -->
+      <section class="reveal-section border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">WORKSPACE // TERMINAL</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+                A little terminal magic.
+              </h2>
+            </div>
+
+            <button id="replay-terminal-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-surface-container border border-outline font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change self-start md:self-auto">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
+              <span data-design-text-token="label-sm">Replay Sequence</span>
+            </button>
+          </div>
+
+          <!-- Developer Terminal Window -->
+          <div class="bg-surface border border-outline rounded-lg overflow-hidden soft-violet-glow max-w-4xl">
+            <div class="bg-surface-container border-b border-outline px-gutter-md py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="w-3 h-3 rounded-full bg-error"></span>
+                <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                <span class="w-3 h-3 rounded-full bg-success"></span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">katarina@famnit: ~/workspace</span>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">bash</span>
+            </div>
+
+            <div id="interactive-terminal-body" class="p-gutter-lg font-mono text-mono-code space-y-3 min-h-[220px]">
+              <div class="terminal-line" data-cmd="whoami" data-out="Katarina Pešić">
+                <p><span class="text-primary">$</span> <span class="text-secondary">whoami</span></p>
+                <p class="text-on-surface pl-4">Katarina Pešić</p>
+              </div>
+              <div class="terminal-line" data-cmd="location" data-out="Koper, Slovenia">
+                <p><span class="text-primary">$</span> <span class="text-secondary">location</span></p>
+                <p class="text-on-surface pl-4">Koper, Slovenia</p>
+              </div>
+              <div class="terminal-line" data-cmd="interests" data-out="Web Development   Creative Coding   Technology">
+                <p><span class="text-primary">$</span> <span class="text-secondary">interests</span></p>
+                <p class="text-on-surface pl-4">Web Development   Creative Coding   Technology</p>
+              </div>
+              <div class="terminal-line" data-cmd="status" data-out="Always learning...">
+                <p><span class="text-primary">$</span> <span class="text-secondary">status</span></p>
+                <p class="text-success pl-4">Always learning...<span class="terminal-cursor" aria-hidden="true"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CONTACT SECTION -->
+      <section id="contact" class="reveal-section bg-surface border-b border-outline">
+        <div class="max-w-6xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Heading, Details, 2 Prominent Buttons -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">05 / GET IN TOUCH</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance" data-design-text-token="headline-lg">
+                  Have an idea? Let&#39;s build something.
+                </h2>
+              </div>
+
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                I&#39;m always open to connecting with curious minds, exploring new opportunities, and learning from others in the tech community.
+              </p>
+
+              <!-- Contact Details -->
+              <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">EMAIL</span>
+                  <a href="mailto:pesick462@gmail.com" class="font-mono text-mono-code text-on-surface hover:text-primary transition-colors duration-state-change">
+                    pesick462@gmail.com
+                  </a>
+                </div>
+                <div class="border-t border-outline pt-gutter-md flex items-center justify-between gap-gutter-sm flex-wrap">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GITHUB</span>
+                  <a href="https://github.com/ownerofkayaland-a11y" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-code text-secondary hover:text-primary transition-colors duration-state-change">
+                    ownerofkayaland-a11y
+                  </a>
+                </div>
+              </div>
+
+              <!-- Two Prominent Action Buttons -->
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="mailto:pesick462@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">SEND AN EMAIL</span>
+                </a>
+
+                <a href="https://github.com/ownerofkayaland-a11y" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface-container text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+                  <span data-design-text-token="label-lg">VISIT GITHUB</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Frontend Demo Contact Form -->
+            <div class="lg:col-span-6">
+              <form id="contact-demo-form" class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="accent-gradient-bar h-0.5 w-full rounded-full mb-gutter-xs" aria-hidden="true"></div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Send a quick note</h3>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">FRONTEND DEMO</span>
+                </div>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Name</span>
+                  <input id="contact-name" type="text" required placeholder="Your name" class="w-full rounded bg-surface border border-outline px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">alternate_email</span>
+                    <input id="contact-email" type="email" required placeholder="you@example.com" inputmode="email" class="w-full rounded bg-surface border border-outline pl-10 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </div>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Message</span>
+                  <textarea id="contact-message" rows="4" required placeholder="Share an idea, question, or just say hello..." class="w-full rounded bg-surface border border-outline px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-y"></textarea>
+                </label>
+
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Note: This form is a static frontend demonstration. For direct messages, use the <strong class="text-on-surface font-medium">SEND AN EMAIL</strong> button or email <span class="text-primary">pesick462@gmail.com</span>.
+                </p>
+
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">PREVIEW MESSAGE</span>
+                </button>
+
+                <div id="form-feedback" class="hidden rounded bg-success-container border border-success px-gutter-md py-3 font-body text-body-sm text-on-success-container" role="status"></div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-background py-gutter-xl">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#home" class="inline-flex items-center gap-1 font-display text-headline-md text-on-background">
+              <span>KP</span><span class="inline-block w-2 h-2 rounded-full bg-primary mt-2" aria-hidden="true"></span>
+            </a>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Designed with curiosity. Built with code.
+            </p>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#home" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Home</a>
+            <a href="#about" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">About</a>
+            <a href="#skills" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Skills</a>
+            <a href="#projects" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Projects</a>
+            <a href="#education" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Education</a>
+            <a href="#contact" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
+          <p data-design-text-token="body-sm">© 2026 Katarina Pešić. All rights reserved.</p>
+          <div class="flex flex-wrap items-center gap-gutter-lg font-mono text-label-sm">
+            <a href="https://github.com/ownerofkayaland-a11y" target="_blank" rel="noopener noreferrer" class="hover:text-secondary transition-colors duration-state-change">github.com/ownerofkayaland-a11y</a>
+            <a href="mailto:pesick462@gmail.com" class="hover:text-primary transition-colors duration-state-change">pesick462@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Lightweight Vanilla JS Interactions -->
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileItems = document.querySelectorAll('.mobile-nav-item');
+
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (menuIcon) menuIcon.textContent = isHidden ? 'close' : 'menu';
+        });
+
+        mobileItems.forEach(function (item) {
+          item.addEventListener('click', function () {
+            mobileDrawer.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // 2. Interactive Code Editor Tabs
+      const editorTabs = document.querySelectorAll('.editor-tab');
+      const panelProfile = document.getElementById('editor-panel-profile');
+      const panelWorkspace = document.getElementById('editor-panel-workspace');
+
+      editorTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-editor-tab');
+          editorTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-surface', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('border', active);
+            t.classList.toggle('border-outline', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          if (panelProfile && panelWorkspace) {
+            panelProfile.classList.toggle('hidden', target !== 'profile');
+            panelWorkspace.classList.toggle('hidden', target !== 'workspace');
+          }
+        });
+      });
+
+      // 3. Active Navigation Link on Scroll
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                const isMatch = link.getAttribute('data-nav-link') === id;
+                link.classList.toggle('is-active', isMatch);
+                link.classList.toggle('text-on-surface', isMatch);
+                link.classList.toggle('text-on-surface-variant', !isMatch);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(function (sec) { navObserver.observe(sec); });
+      }
+
+      // 4. Interactive Terminal Typing Replay
+      const replayBtn = document.getElementById('replay-terminal-btn');
+      const terminalBody = document.getElementById('interactive-terminal-body');
+      let typingTimer = null;
+
+      function runTerminalSequence() {
+        if (!terminalBody || prefersReducedMotion) return;
+        const lines = Array.from(terminalBody.querySelectorAll('.terminal-line'));
+        if (typingTimer) clearTimeout(typingTimer);
+
+        lines.forEach(function (line) {
+          line.style.opacity = '0';
+        });
+
+        let index = 0;
+        function showNextLine() {
+          if (index >= lines.length) return;
+          lines[index].style.transition = 'opacity 220ms ease-out';
+          lines[index].style.opacity = '1';
+          index += 1;
+          typingTimer = setTimeout(showNextLine, 260);
+        }
+        showNextLine();
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', runTerminalSequence);
+      }
+
+      // 5. Contact Demo Form Feedback
+      const contactForm = document.getElementById('contact-demo-form');
+      const feedbackBox = document.getElementById('form-feedback');
+
+      if (contactForm && feedbackBox) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('contact-name');
+          const senderName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'there';
+          feedbackBox.textContent = 'Thanks, ' + senderName + '! This frontend demo captured your preview. To reach Katarina directly, click SEND AN EMAIL or write to pesick462@gmail.com.';
+          feedbackBox.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
